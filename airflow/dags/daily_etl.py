@@ -150,7 +150,7 @@ def report(**context):
 with DAG(
     dag_id="daily_etl",
     description="raw_events 기반 일별 지표(DAU/전환율/매출) 집계",
-    schedule="@daily",                       # 매일 1회
+    schedule= None,                       # 매일 1회
     start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
     catchup=False,                            # 자동으로 과거를 소급 실행하진 않지만,
                                                # Airflow UI에서 특정 과거 날짜를 골라

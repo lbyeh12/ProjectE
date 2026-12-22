@@ -160,5 +160,11 @@ with DAG(
         logical_date="{{ logical_date }}",  # 같은 논리 날짜를 그대로 전달
         wait_for_completion=False,  # "실행시키기"만 하고 바로 끝남 (fire-and-forget)
     )
-
-    t1 >> t2 >> trigger_next
+    trigger_daily_etl = TriggerDagRunOperator(
+        task_id="trigger_daily_etl",
+        trigger_dag_id="daily_etl",
+        logical_date="{{ logical_date }}",
+        wait_for_completion=False,
+        reset_dag_run=True,
+    )
+    t1 >> t2 >> [trigger_next,trigger_daily_etl]

@@ -63,7 +63,7 @@ DBT_ENV_PREFIX = (
 with DAG(
     dag_id="dimensional_model_etl",
     description="raw_events -> Star Schema(dim_date/product/user, fact_events) 변환 (dbt)",
-    schedule="@daily",
+    schedule= None,
     start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
     catchup=False,
     default_args=DEFAULT_ARGS,

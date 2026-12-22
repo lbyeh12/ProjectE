@@ -103,7 +103,7 @@ def export_fact_events_to_s3(**context):
 with DAG(
     dag_id="export_to_s3",
     description="raw_events/fact_events 를 Parquet으로 S3(데이터 레이크)에 적재",
-    schedule="@daily",
+    schedule= None,
     start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
     catchup=False,
     default_args=DEFAULT_ARGS,
